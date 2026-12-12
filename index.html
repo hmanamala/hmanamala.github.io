@@ -280,21 +280,21 @@
         <!-- Technical Breakdown & Composite Gallery -->
         <div class="grid-2 sub-block">
           <div class="info-card">
-            <h3>Aerodynamic Design &amp; Validation</h3>
+            <h3>Aerodynamic Design &amp; Structural Validation</h3>
             <ul class="detail-list">
-              <li>Designed the front wing, rear wing, undertray, and bodywork using parametric solid and surface modeling in <strong>Siemens NX</strong>.</li>
-              <li>Executed <strong>100+ iterative CFD simulations</strong> in STAR-CCM+ analyzing C<sub>p</sub> distributions, velocity LICs, wall shear stress, and full-vehicle sweeps.</li>
-              <li>Validated platform stability across dynamic <strong>pitch, heave, and yaw</strong> ride-height maps.</li>
-              <li>Pioneered underbody strakes and outboard dive planes to manage tire wake and increase aero performance by <strong>30%</strong>.</li>
+              <li>Designed the front wing, rear wing, undertray, bodywork, and <strong>internal structural ribs</strong> using parametric solid and surface modeling in <strong>Siemens NX</strong>.</li>
+              <li>Executed <strong>100+ iterative CFD simulations</strong> in STAR-CCM+ analyzing C<sub>p</sub> distributions, velocity LICs, wall shear stress, and full-vehicle sweeps across dynamic <strong>pitch, heave, and yaw</strong> states.</li>
+              <li>Pioneered underbody strakes and outboard dive planes to manage tire wake and increase aerodynamic performance by <strong>30%</strong>.</li>
+              <li>Performed <strong>wing FEA and fastener bolt-load analysis</strong> to validate structural integrity under <strong>500N+ dynamic aerodynamic loads</strong>.</li>
             </ul>
           </div>
 
           <div class="info-card">
             <h3>Composite Tooling &amp; Manufacturing</h3>
             <ul class="detail-list">
-              <li>Designed, CNC-machined, and prepped split tooling molds for carbon-fiber aero elements.</li>
-              <li>Executed <strong>autoclave vacuum-bagging layups</strong> balancing pre-preg carbon (weight reduction) and dry weave (cost optimization).</li>
-              <li>Integrated <strong>Nomex honeycomb</strong> and <strong>Airex C70</strong> structural cores to maximize panel stiffness-to-weight and minimize aeroelastic deflection.</li>
+              <li>Designed, <strong>CNC-machined</strong>, and prepped negative split tooling molds for carbon-fiber aerodynamic elements.</li>
+              <li>Executed <strong>autoclave vacuum-bagging layups</strong> balancing pre-preg carbon (weight reduction) and dry weave (cost optimization) while managing resin ratios.</li>
+              <li>Integrated <strong>Nomex honeycomb</strong> and <strong>Airex C70</strong> structural cores with internal ribs to maximize stiffness-to-weight and minimize aeroelastic deflection under <strong>500N+ loads</strong>.</li>
               <li>Built custom STAR-CCM+ batch macro scripts to compile image exports directly into video, cutting post-processing time by <strong>20%</strong>.</li>
             </ul>
           </div>
@@ -324,7 +324,7 @@
         <div class="section-header">
           <div>
             <span class="eyebrow">Selected Engineering Work</span>
-            <h2>Software Automation, Embedded Systems &amp; Internships</h2>
+            <h2>Software Automation, Hardware Prototyping &amp; Internships</h2>
           </div>
         </div>
 
@@ -371,7 +371,7 @@
               </div>
               <h3>Search &amp; Rescue Drone Payload</h3>
               <ul class="detail-list">
-                <li>Engineered a dual-spectrum thermal + RGB camera payload interfacing via an <strong>ESP32</strong> to stream real-time video and telemetry to an offboard ground station.</li>
+                <li>Engineered a dual-spectrum thermal + RGB camera payload housed in a custom <strong>SolidWorks 3D-printed enclosure</strong>, interfacing via an <strong>ESP32</strong> to stream real-time video and telemetry to an offboard ground station.</li>
                 <li>Built an ML computer-vision pipeline cross-referencing thermal signatures against optical feeds to filter false positives (wildfires, heated debris).</li>
                 <li>Delivered a functional proof-of-concept for <strong>$500</strong> vs. $30k enterprise baselines, and modeled a $1,000 v2 architecture cutting deployment costs by <strong>95%</strong>.</li>
               </ul>
@@ -419,6 +419,30 @@
               <ul class="detail-list">
                 <li>Developed mechanical CAD assemblies and engineering drawings for a harsh-environment rover concept.</li>
                 <li>Worked on autonomous rover telemetry and sensor-integration architecture to validate system-level requirements.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- ASL Sign Language Translation Glove -->
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/images/sign-language-glove.jpg" alt="Arduino ASL Sign Language Translation Glove" data-placeholder-label="assets/images/sign-language-glove.jpg — Glove Prototype Photo" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-date">Fall 2019</span>
+                <div class="tag-row">
+                  <span class="tag">Arduino Nano</span>
+                  <span class="tag">Flex Sensors</span>
+                  <span class="tag">HC-05 Bluetooth</span>
+                  <span class="tag">C++</span>
+                </div>
+              </div>
+              <h3>ASL Sign Language Translation Glove</h3>
+              <ul class="detail-list">
+                <li>Built an <strong>Arduino Nano (ATmega328P)</strong> wearable translator under a <strong>$100 budget</strong> using five ZD100 thin-film flex sensors wired through resistor voltage dividers to detect finger flexion.</li>
+                <li>Programmed Arduino C++ firmware to sample 10-bit analog resistance signals, map bend states to calibrated angular thresholds across all five digits, and transmit translated characters via an <strong>HC-05 Bluetooth module</strong> to an Android terminal app.</li>
+                <li>Eliminated breadboard wiring noise by soldering insulated sensor leads and validated performance across <strong>50 trials</strong> (10 trials each for ASL letters A, B, D, L, and Y), achieving <strong>10/10 accuracy on 4 of 5 letters (96% overall)</strong>.</li>
               </ul>
             </div>
           </article>
@@ -567,7 +591,9 @@
               <span class="pill">SolidWorks</span>
               <span class="pill">STAR-CCM+</span>
               <span class="pill">COMSOL</span>
+              <span class="pill">FEA</span>
               <span class="pill">Fusion 360 (CAM)</span>
+              <span class="pill">GD&amp;T / Engineering Drawings</span>
               <span class="pill">Teamcenter</span>
             </div>
           </div>
@@ -585,14 +611,17 @@
           </div>
 
           <div class="skill-card">
-            <h3>Composites &amp; Coursework</h3>
+            <h3>Manufacturing &amp; Coursework</h3>
             <div class="pill-wrap">
+              <span class="pill">CNC Machining</span>
               <span class="pill">Pre-Preg &amp; Dry-Weave Carbon</span>
               <span class="pill">Autoclave Vacuum Bagging</span>
               <span class="pill">Nomex / Airex Core</span>
               <span class="pill">Aeromechanics 1</span>
               <span class="pill">Aerospace Design</span>
               <span class="pill">Thermodynamics</span>
+              <span class="pill">Linear Algebra</span>
+              <span class="pill">Physics: Electricity &amp; Magnetism</span>
               <span class="pill">ODEs &amp; PDEs</span>
             </div>
           </div>
