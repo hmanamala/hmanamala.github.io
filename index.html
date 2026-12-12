@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harsha Manamala — Aerospace Engineering Portfolio</title>
+  <meta name="description" content="Aerospace Engineering portfolio of Harsha Manamala (Purdue University). FSAE EV Aerodynamics, STAR-CCM+ CFD, Composite Manufacturing, CAM Optimization, and Robotics." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Google <model-viewer> v4.4.0 -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">HM</span>
+        <span class="brand-text">Harsha Manamala</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#fsae">Purdue Electric Racing</a>
+        <a href="#projects">Projects</a>
+        <a href="#robotics">FRC 2854</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/Harsha_Manamala_Resume.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-gold">Resume PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Purdue University • B.S. Aerospace Engineering • U.S. Citizen
+        </div>
+        <h1>Designing, simulating, and building <span class="text-gold">high-performance aero &amp; mechanical systems</span>.</h1>
+        <p class="hero-subtitle">
+          Aerodynamics Engineer at <strong>Purdue Electric Racing</strong> focused on Siemens NX surfacing,
+          STAR-CCM+ CFD validation, autoclave carbon-fiber tooling, and engineering automation tools.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#fsae" class="btn btn-gold">Explore 3D CAD &amp; CFD</a>
+          <a href="assets/Harsha_Manamala_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download Resume</a>
+          <a href="https://linkedin.com/in/harshamanamala" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+          <a href="https://github.com/hmanamala" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <span class="metric-value">3.97</span>
+            <span class="metric-label">Purdue AAE GPA</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">100+</span>
+            <span class="metric-label">STAR-CCM+ CFD Runs</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">+30%</span>
+            <span class="metric-label">Aero Performance Gain</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">60+</span>
+            <span class="metric-label">FRC Team Members Led</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship: Purdue Electric Racing -->
+    <section id="fsae" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Flagship Experience • Aug 2025 – Present</span>
+            <h2>Purdue Electric Racing (FSAE EV) — Aerodynamics &amp; Composites</h2>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Siemens NX</span>
+            <span class="tag">STAR-CCM+</span>
+            <span class="tag">Pre-Preg Carbon</span>
+            <span class="tag">Autoclave Layup</span>
+          </div>
+        </div>
+
+        <!-- Interactive 3D CAD Viewer (3 stacked instances for seamless switching) -->
+        <div class="viewer-shell" data-viewer-group="per">
+          <div class="viewer-toolbar">
+            <div class="switcher" role="tablist" aria-label="PER CAD Assembly Selector">
+              <button class="switch-btn active"
+                      data-group="per"
+                      data-target-viewer="perViewerAero"
+                      data-label="PER27 Aero &amp; Bodywork Assembly (1.81 MB)"
+                      data-desc="Full aerodynamic package including front wing, rear wing, undertray, nosecone, and sidepods."
+                      role="tab" aria-selected="true">
+                PER27 Aero &amp; Bodywork
+              </button>
+              <button class="switch-btn"
+                      data-group="per"
+                      data-target-viewer="perViewerBodywork"
+                      data-label="PER27 Bodywork Only (113 KB)"
+                      data-desc="Composite nosecone and sidepod flow-conditioning panels designed and manufactured in-house."
+                      role="tab" aria-selected="false">
+                PER27 Bodywork
+                <span class="load-dot" data-dot-for="perViewerBodywork" title="Preloading in background"></span>
+              </button>
+              <button class="switch-btn"
+                      data-group="per"
+                      data-target-viewer="perViewerFull"
+                      data-label="PER26 Full Vehicle Assembly (21.6 MB)"
+                      data-desc="Complete FSAE EV chassis, suspension, powertrain packaging, and aero assembly (Draco-compressed from 736 MB)."
+                      role="tab" aria-selected="false">
+                PER26 Full Vehicle
+                <span class="load-dot" data-dot-for="perViewerFull" title="Preloading in background"></span>
+              </button>
+            </div>
+
+            <div class="viewer-actions">
+              <button class="icon-btn" data-action="rotate" data-group="per" title="Toggle Auto-Rotate">Auto-Rotate: On</button>
+              <button class="icon-btn" data-action="reset" data-group="per" title="Reset Camera">Reset View</button>
+            </div>
+          </div>
+
+          <div class="viewer-stage">
+            <!-- 1. PER27 Aero (loads immediately) -->
+            <model-viewer
+              id="perViewerAero"
+              class="stacked-viewer is-active"
+              data-group="per"
+              src="assets/models/per27-aero.glb"
+              alt="PER27 Aero and Bodywork 3D CAD Assembly"
+              camera-controls
+              touch-action="pan-y"
+              auto-rotate
+              auto-rotate-delay="4000"
+              rotation-per-second="14deg"
+              interpolation-decay="45"
+              orbit-sensitivity="1.15"
+              min-camera-orbit="auto 0deg auto"
+              max-camera-orbit="auto 180deg auto"
+              min-field-of-view="8deg"
+              max-field-of-view="65deg"
+              shadow-intensity="0.85"
+              exposure="1.05"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="eager"
+            >
+              <div class="progress-bar" slot="progress-bar">
+                <div class="update-bar"></div>
+              </div>
+            </model-viewer>
+
+            <!-- 2. PER27 Bodywork (preloaded in background right after Aero loads) -->
+            <model-viewer
+              id="perViewerBodywork"
+              class="stacked-viewer"
+              data-group="per"
+              data-preload-src="assets/models/per27-bodywork.glb"
+              alt="PER27 Bodywork 3D CAD Assembly"
+              camera-controls
+              touch-action="pan-y"
+              auto-rotate-delay="4000"
+              rotation-per-second="14deg"
+              interpolation-decay="45"
+              orbit-sensitivity="1.15"
+              min-camera-orbit="auto 0deg auto"
+              max-camera-orbit="auto 180deg auto"
+              min-field-of-view="8deg"
+              max-field-of-view="65deg"
+              shadow-intensity="0.85"
+              exposure="1.05"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="eager"
+            >
+              <div class="progress-bar" slot="progress-bar">
+                <div class="update-bar"></div>
+              </div>
+            </model-viewer>
+
+            <!-- 3. PER26 Full Vehicle (preloaded in background right after Aero loads) -->
+            <model-viewer
+              id="perViewerFull"
+              class="stacked-viewer"
+              data-group="per"
+              data-preload-src="assets/models/per26-full.glb"
+              alt="PER26 Full Vehicle 3D CAD Assembly"
+              camera-controls
+              touch-action="pan-y"
+              auto-rotate-delay="4000"
+              rotation-per-second="14deg"
+              interpolation-decay="45"
+              orbit-sensitivity="1.15"
+              min-camera-orbit="auto 0deg auto"
+              max-camera-orbit="auto 180deg auto"
+              min-field-of-view="8deg"
+              max-field-of-view="65deg"
+              shadow-intensity="0.85"
+              exposure="1.05"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="eager"
+            >
+              <div class="progress-bar" slot="progress-bar">
+                <div class="update-bar"></div>
+              </div>
+            </model-viewer>
+
+            <div class="viewer-error hidden" id="perError"></div>
+          </div>
+
+          <div class="viewer-footer">
+            <div>
+              <strong id="perLabel">PER27 Aero &amp; Bodywork Assembly (1.81 MB)</strong>
+              <p id="perDesc">Full aerodynamic package including front wing, rear wing, undertray, nosecone, and sidepods.</p>
+            </div>
+            <span class="hint">Left-drag: orbit • Right-drag: pan • Scroll: zoom</span>
+          </div>
+        </div>
+
+        <!-- CFD Video Sweeps -->
+        <div class="sub-block">
+          <div class="sub-header">
+            <h3>STAR-CCM+ CFD Flow Visualization Sweeps</h3>
+            <p>Compiled via custom STAR-CCM+ batch export automation scripts (20% faster post-processing across 100+ iterative runs).</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="media-card">
+              <div class="video-wrap">
+                <video controls loop muted playsinline preload="metadata" data-fallback-name="assets/videos/q-criterion-sweep.mp4">
+                  <source src="assets/videos/q-criterion-sweep.mp4" type="video/mp4" />
+                </video>
+                <div class="media-placeholder hidden">
+                  <span class="placeholder-code">assets/videos/q-criterion-sweep.mp4</span>
+                  <span>Drop your STAR-CCM+ Q-Criterion sweep MP4 here</span>
+                </div>
+              </div>
+              <div class="media-body">
+                <h4>Streamwise Q-Criterion Vortex Sweep</h4>
+                <p>Tracks vortex formation and coherence generated by underbody strakes and outboard dive planes—driving a <strong>30% aerodynamic performance gain</strong> while sealing the undertray.</p>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="video-wrap">
+                <video controls loop muted playsinline preload="metadata" data-fallback-name="assets/videos/cpt-sweep.mp4">
+                  <source src="assets/videos/cpt-sweep.mp4" type="video/mp4" />
+                </video>
+                <div class="media-placeholder hidden">
+                  <span class="placeholder-code">assets/videos/cpt-sweep.mp4</span>
+                  <span>Drop your STAR-CCM+ Normalized Cpt sweep MP4 here</span>
+                </div>
+              </div>
+              <div class="media-body">
+                <h4>Normalized Total Pressure (C<sub>pt</sub>) Wake Sweep</h4>
+                <p>Evaluates total pressure loss, boundary-layer separation, and diffuser energy recovery across dynamic vehicle states (pitch, heave, and yaw).</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Technical Breakdown & Composite Gallery -->
+        <div class="grid-2 sub-block">
+          <div class="info-card">
+            <h3>Aerodynamic Design &amp; Validation</h3>
+            <ul class="detail-list">
+              <li>Designed the front wing, rear wing, undertray, and bodywork using parametric solid and surface modeling in <strong>Siemens NX</strong>.</li>
+              <li>Executed <strong>100+ iterative CFD simulations</strong> in STAR-CCM+ analyzing C<sub>p</sub> distributions, velocity LICs, wall shear stress, and full-vehicle sweeps.</li>
+              <li>Validated platform stability across dynamic <strong>pitch, heave, and yaw</strong> ride-height maps.</li>
+              <li>Pioneered underbody strakes and outboard dive planes to manage tire wake and increase aero performance by <strong>30%</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Composite Tooling &amp; Manufacturing</h3>
+            <ul class="detail-list">
+              <li>Designed, CNC-machined, and prepped split tooling molds for carbon-fiber aero elements.</li>
+              <li>Executed <strong>autoclave vacuum-bagging layups</strong> balancing pre-preg carbon (weight reduction) and dry weave (cost optimization).</li>
+              <li>Integrated <strong>Nomex honeycomb</strong> and <strong>Airex C70</strong> structural cores to maximize panel stiffness-to-weight and minimize aeroelastic deflection.</li>
+              <li>Built custom STAR-CCM+ batch macro scripts to compile image exports directly into video, cutting post-processing time by <strong>20%</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Optional Renders / Shop Photos -->
+        <div class="grid-3 sub-block">
+          <figure class="img-card">
+            <img src="assets/images/per-render.png" alt="Purdue Electric Racing NX Aero Render" data-placeholder-label="assets/images/per-render.png — NX Aero Render" />
+            <figcaption>Siemens NX full-car &amp; aero package surfacing</figcaption>
+          </figure>
+          <figure class="img-card">
+            <img src="assets/images/per-cfd-plots.png" alt="STAR-CCM+ Surface Pressure and Velocity LIC Plots" data-placeholder-label="assets/images/per-cfd-plots.png — Cp / Velocity LIC Plots" />
+            <figcaption>STAR-CCM+ surface pressure (C<sub>p</sub>) &amp; velocity LIC analysis</figcaption>
+          </figure>
+          <figure class="img-card">
+            <img src="assets/images/per-composites.jpg" alt="Carbon Fiber Tooling and Autoclave Layup" data-placeholder-label="assets/images/per-composites.jpg — Mold &amp; Layup Photo" />
+            <figcaption>CNC tooling molds, vacuum bagging &amp; carbon layup</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Projects & Internships -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Selected Engineering Work</span>
+            <h2>Software Automation, Embedded Systems &amp; Internships</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Foam Nesting Optimizer -->
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/images/foam-nesting.png" alt="3D Foam Stock and CAM Nesting Optimizer" data-placeholder-label="assets/images/foam-nesting.png — SVG Cut Sheet / App UI" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-date">Oct 2026</span>
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">Streamlit</span>
+                  <span class="tag">HTML5/SVG</span>
+                  <span class="tag">Fusion CAM</span>
+                </div>
+              </div>
+              <h3>3D Foam Stock &amp; CAM Nesting Optimizer</h3>
+              <ul class="detail-list">
+                <li>Architected a Streamlit web app automating 3D block nesting and Z-axis laminate stacking across a <strong>45+ sheet foam inventory</strong>.</li>
+                <li>Engineered a guillotine cut-planning solver factoring in blade kerf, roughing offsets, and autoclave pre-preg foam isolation, re-indexing usable offcuts into a persistent JSON database.</li>
+                <li>Generated interactive <strong>SVG 2D saw cut sheets</strong> and CAM stackup diagrams with glue-line stepdown avoidance zones for Fusion CAM endmills.</li>
+                <li>Built a virtual stock reservation and conflict-detection engine with one-click re-optimization when shop inventory updates.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Search and Rescue Drone Payload -->
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/images/sar-drone.png" alt="Search and Rescue Thermal Drone Payload" data-placeholder-label="assets/images/sar-drone.png — CAD Housing &amp; Detection Plot" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-date">Sep 2023 – Apr 2024</span>
+                <div class="tag-row">
+                  <span class="tag">ESP32</span>
+                  <span class="tag">OpenCV</span>
+                  <span class="tag">SolidWorks</span>
+                  <span class="tag">Python / C++</span>
+                </div>
+              </div>
+              <h3>Search &amp; Rescue Drone Payload</h3>
+              <ul class="detail-list">
+                <li>Engineered a dual-spectrum thermal + RGB camera payload interfacing via an <strong>ESP32</strong> to stream real-time video and telemetry to an offboard ground station.</li>
+                <li>Built an ML computer-vision pipeline cross-referencing thermal signatures against optical feeds to filter false positives (wildfires, heated debris).</li>
+                <li>Delivered a functional proof-of-concept for <strong>$500</strong> vs. $30k enterprise baselines, and modeled a $1,000 v2 architecture cutting deployment costs by <strong>95%</strong>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- CMS Global CFD Intern -->
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/images/cms-comsol.png" alt="CMS Global COMSOL Air Filter CFD Analysis" data-placeholder-label="assets/images/cms-comsol.png — COMSOL Velocity/Pressure Plot" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-date">Jul 2024 – Nov 2024 • San Jose, CA</span>
+                <div class="tag-row">
+                  <span class="tag">COMSOL</span>
+                  <span class="tag">CFD</span>
+                  <span class="tag">Porous Media</span>
+                </div>
+              </div>
+              <h3>CFD Intern — CMS Global</h3>
+              <ul class="detail-list">
+                <li>Conducted iterative <strong>COMSOL</strong> simulations evaluating dust buildup and varying cross-sectional geometries on industrial air filters.</li>
+                <li>Swept porosity and particulate layer thickness parameters to quantify velocity profiles and pressure-drop (&Delta;P) deltas.</li>
+                <li>Presented technical findings and CFD visualization plots directly to engineering leadership to inform filter design trade-offs.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- NASA Space Grant Venus Rover -->
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/images/venus-rover.png" alt="NASA Space Grant Venus Rover Mechanical Drawings" data-placeholder-label="assets/images/venus-rover.png — Venus Rover CAD / Drawing" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-date">NASA Space Grant Consortium</span>
+                <div class="tag-row">
+                  <span class="tag">CAD</span>
+                  <span class="tag">GD&amp;T Drawings</span>
+                  <span class="tag">Telemetry</span>
+                </div>
+              </div>
+              <h3>Autonomous Venus Rover — NASA Space Grant</h3>
+              <ul class="detail-list">
+                <li>Developed mechanical CAD assemblies and engineering drawings for a harsh-environment rover concept.</li>
+                <li>Worked on autonomous rover telemetry and sensor-integration architecture to validate system-level requirements.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRC Team 2854 Interactive CAD -->
+    <section id="robotics" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Leadership &amp; Mechanical Design • May 2024 – May 2025</span>
+            <h2>FRC Team 2854 — "The Prototypes"</h2>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Team Captain &amp; Mentor</span>
+            <span class="tag">2024 World Championships</span>
+            <span class="tag">SolidWorks</span>
+          </div>
+        </div>
+
+        <div class="viewer-shell" data-viewer-group="frc">
+          <div class="viewer-toolbar">
+            <div class="switcher" role="tablist" aria-label="FRC CAD Assembly Selector">
+              <button class="switch-btn active"
+                      data-group="frc"
+                      data-target-viewer="frcViewer00"
+                      data-label="FRC 2854 — Drivetrain Assembly (2.59 MB)"
+                      data-desc="Competition drivetrain &amp; chassis CAD assembly (Draco-compressed from 236 MB with zero mesh simplification)."
+                      role="tab" aria-selected="true">
+                Drivetrain Assembly
+              </button>
+              <button class="switch-btn"
+                      data-group="frc"
+                      data-target-viewer="frcViewer01"
+                      data-label="FRC 2854 — Elevator Assembly (2.63 MB)"
+                      data-desc="Competition elevator mechanism CAD assembly (Draco-compressed from 82.6 MB)."
+                      role="tab" aria-selected="false">
+                Elevator Assembly
+                <span class="load-dot" data-dot-for="frcViewer01" title="Preloading in background"></span>
+              </button>
+            </div>
+
+            <div class="viewer-actions">
+              <button class="icon-btn" data-action="rotate" data-group="frc">Auto-Rotate: On</button>
+              <button class="icon-btn" data-action="reset" data-group="frc">Reset View</button>
+            </div>
+          </div>
+
+          <div class="viewer-stage">
+            <model-viewer
+              id="frcViewer00"
+              class="stacked-viewer is-active"
+              data-group="frc"
+              src="assets/models/2025-00-opt.glb"
+              alt="FRC Team 2854 Drivetrain Assembly"
+              camera-controls
+              touch-action="pan-y"
+              auto-rotate
+              auto-rotate-delay="4000"
+              rotation-per-second="14deg"
+              interpolation-decay="45"
+              orbit-sensitivity="1.15"
+              min-camera-orbit="auto 0deg auto"
+              max-camera-orbit="auto 180deg auto"
+              min-field-of-view="8deg"
+              max-field-of-view="65deg"
+              shadow-intensity="0.85"
+              exposure="1.05"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="lazy"
+            >
+              <div class="progress-bar" slot="progress-bar">
+                <div class="update-bar"></div>
+              </div>
+            </model-viewer>
+
+            <model-viewer
+              id="frcViewer01"
+              class="stacked-viewer"
+              data-group="frc"
+              data-preload-src="assets/models/2025-01-opt.glb"
+              alt="FRC Team 2854 Elevator Assembly"
+              camera-controls
+              touch-action="pan-y"
+              auto-rotate-delay="4000"
+              rotation-per-second="14deg"
+              interpolation-decay="45"
+              orbit-sensitivity="1.15"
+              min-camera-orbit="auto 0deg auto"
+              max-camera-orbit="auto 180deg auto"
+              min-field-of-view="8deg"
+              max-field-of-view="65deg"
+              shadow-intensity="0.85"
+              exposure="1.05"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="eager"
+            >
+              <div class="progress-bar" slot="progress-bar">
+                <div class="update-bar"></div>
+              </div>
+            </model-viewer>
+
+            <div class="viewer-error hidden" id="frcError"></div>
+          </div>
+
+          <div class="viewer-footer">
+            <div>
+              <strong id="frcLabel">FRC 2854 — Drivetrain Assembly (2.59 MB)</strong>
+              <p id="frcDesc">Competition drivetrain &amp; chassis CAD assembly (Draco-compressed from 236 MB with zero mesh simplification).</p>
+            </div>
+            <span class="hint">Left-drag: orbit • Right-drag: pan • Scroll: zoom</span>
+          </div>
+        </div>
+
+        <div class="info-card sub-block">
+          <h3>Leadership Impact</h3>
+          <ul class="detail-list grid-list">
+            <li>Captained FRC 2854 to the <strong>2024 FRC World Championships</strong> for only the second time in team history.</li>
+            <li>Directed end-to-end robot design and integration across <strong>60+ students</strong> spanning mechanical, programming, and business subteams.</li>
+            <li>Spearheaded hands-on CAD and engineering fundamentals training impacting <strong>100+ future engineers</strong>.</li>
+            <li>Stepped in as active mentor to sustain technical continuity and hands-on learning opportunities for newer members.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Capabilities</span>
+            <h2>Technical Skills &amp; Coursework</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="skill-card">
+            <h3>CAD, Simulation &amp; CAM</h3>
+            <div class="pill-wrap">
+              <span class="pill">Siemens NX</span>
+              <span class="pill">SolidWorks</span>
+              <span class="pill">STAR-CCM+</span>
+              <span class="pill">COMSOL</span>
+              <span class="pill">Fusion 360 (CAM)</span>
+              <span class="pill">Teamcenter</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Programming &amp; Automation</h3>
+            <div class="pill-wrap">
+              <span class="pill">Python</span>
+              <span class="pill">MATLAB</span>
+              <span class="pill">C++</span>
+              <span class="pill">Java</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">Streamlit / OpenCV</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Composites &amp; Coursework</h3>
+            <div class="pill-wrap">
+              <span class="pill">Pre-Preg &amp; Dry-Weave Carbon</span>
+              <span class="pill">Autoclave Vacuum Bagging</span>
+              <span class="pill">Nomex / Airex Core</span>
+              <span class="pill">Aeromechanics 1</span>
+              <span class="pill">Aerospace Design</span>
+              <span class="pill">Thermodynamics</span>
+              <span class="pill">ODEs &amp; PDEs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container contact-box">
+        <div>
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Let’s talk aerodynamics, hardware, or internships.</h2>
+          <p class="contact-sub">Purdue University (West Lafayette, IN) • B.S. Aerospace Engineering (Dec 2028) • U.S. Citizen</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:harsha.manamala@gmail.com" class="btn btn-gold">harsha.manamala@gmail.com</a>
+          <a href="https://linkedin.com/in/harshamanamala" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+          <a href="https://github.com/hmanamala" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+          <a href="assets/Harsha_Manamala_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Resume PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Harsha Manamala</span>
+      <span>Built with HTML, CSS &amp; Google &lt;model-viewer&gt; • Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
