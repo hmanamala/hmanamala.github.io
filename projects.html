@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <title>Projects — Harsha Manamala</title>
+  <meta name="description" content="Engineering projects: foam CAM nesting optimizer, search and rescue drone payload, and an ASL translation glove." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'%3EHM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">Harsha Manamala</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><i></i></button>
+      <nav class="nav-menu" id="navMenu" aria-label="Main">
+        <a href="index.html" class="nav-link">Home</a>
+        <div class="dd">
+          <button class="nav-link dd-btn" aria-expanded="false" aria-haspopup="true">Experience <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button>
+          <div class="dd-menu">
+            <a href="per.html"><b>Purdue Electric Racing</b><span>FSAE EV Aerodynamics Engineer</span></a>
+            <a href="cms.html"><b>CMS Global</b><span>Computational Fluid Dynamics Intern</span></a>
+            <a href="nasa.html"><b>NASA California Space Grant Consortium</b><span>Autonomous Rover Engineering Intern</span></a>
+            <a href="frc.html"><b>FRC Team 2854</b><span>Team Captain &amp; Mentor, “The Prototypes”</span></a>
+            <a href="immrsv.html"><b>IMMRSV.IO</b><span>Business Development &amp; QA Engineering Intern</span></a>
+          </div>
+        </div>
+        <a href="projects.html" class="nav-link" aria-current="page">Projects</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="assets/Harsha_Manamala_Resume.pdf" target="_blank" rel="noopener" class="btn btn-sm">Resume PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="crumb"><a href="index.html">Home</a> / Projects</p>
+        <h1>Software Automation &amp; Hardware Prototyping</h1>
+        <div class="meta-line"><span>Selected engineering work</span></div>
+      </div>
+    </section>
+    <div class="container"><nav class="jump" aria-label="Jump to project">
+      <a href="#p-foam">Foam Optimizer</a><a href="#p-sar">Rescue Drone</a><a href="#p-asl">ASL Glove</a>
+    </nav></div>
+    <section class="container">
+      <article class="proj" id="p-foam">
+        <div>
+          <h2>3D Foam Stock &amp; CAM Nesting Optimizer</h2>
+          <div class="meta-line"><span>Oct 2026</span></div>
+          <div class="meta-line tags"><span>Python</span><span>Streamlit</span><span>HTML5/SVG</span><span>Fusion CAM</span></div>
+        </div>
+        <div>
+          <div class="media"><img src="assets/images/foam-nesting.png" alt="3D Foam Stock and CAM Nesting Optimizer" data-ph="SVG Cut Sheet / App UI" /></div>
+          <ul class="list">
+            <li>Architected a Streamlit web app automating 3D block nesting and Z-axis laminate stacking across a <strong>45+ sheet foam inventory</strong>.</li>
+            <li>Engineered a guillotine cut-planning solver factoring in blade kerf, roughing offsets, and autoclave pre-preg foam isolation, re-indexing usable offcuts into a persistent JSON database.</li>
+            <li>Generated interactive <strong>SVG 2D saw cut sheets</strong> and CAM stackup diagrams with glue-line stepdown avoidance zones for Fusion CAM endmills.</li>
+            <li>Built a virtual stock reservation and conflict-detection engine with one-click re-optimization when shop inventory updates.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+    <section class="container">
+      <article class="proj" id="p-sar">
+        <div>
+          <h2>Search &amp; Rescue Drone Payload</h2>
+          <div class="meta-line"><span>Sep 2023 – Apr 2024</span></div>
+          <div class="meta-line tags"><span>ESP32</span><span>OpenCV</span><span>SolidWorks</span><span>Python / C++</span></div>
+        </div>
+        <div>
+          <div class="media"><img src="assets/images/sar-drone.png" alt="Search and Rescue Thermal Drone Payload" data-ph="CAD Housing &amp; Detection Plot" /></div>
+          <ul class="list">
+            <li>Engineered a dual-spectrum thermal + RGB camera payload housed in a custom <strong>SolidWorks 3D-printed enclosure</strong>, interfacing via an <strong>ESP32</strong> to stream real-time video and telemetry to an offboard ground station.</li>
+            <li>Built an ML computer-vision pipeline cross-referencing thermal signatures against optical feeds to filter false positives (wildfires, heated debris).</li>
+            <li>Delivered a functional proof-of-concept for <strong>$500</strong> vs. $30k enterprise baselines, and modeled a $1,000 v2 architecture cutting deployment costs by <strong>95%</strong>.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+    <section class="container">
+      <article class="proj" id="p-asl">
+        <div>
+          <h2>ASL Sign Language Translation Glove</h2>
+          <div class="meta-line"><span>Fall 2019</span></div>
+          <div class="meta-line tags"><span>Arduino Nano</span><span>Flex Sensors</span><span>HC-05 Bluetooth</span><span>C++</span></div>
+        </div>
+        <div>
+          <div class="media"><img src="assets/images/sign-language-glove.jpg" alt="Arduino ASL Sign Language Translation Glove" data-ph="Glove Prototype Photo" /></div>
+          <ul class="list">
+            <li>Built an <strong>Arduino Nano (ATmega328P)</strong> wearable translator under a <strong>$100 budget</strong> using five ZD100 thin-film flex sensors wired through resistor voltage dividers to detect finger flexion.</li>
+            <li>Programmed Arduino C++ firmware to sample 10-bit analog resistance signals, map bend states to calibrated angular thresholds across all five digits, and transmit translated characters via an <strong>HC-05 Bluetooth module</strong> to an Android terminal app.</li>
+            <li>Eliminated breadboard wiring noise by soldering insulated sensor leads and validated performance across <strong>50 trials</strong> (10 trials each for ASL letters A, B, D, L, and Y), achieving <strong>10/10 accuracy on 4 of 5 letters (96% overall)</strong>.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="block">
+      <div class="container index">
+        <a href="contact.html"><h3>Contact</h3><p class="small">Next</p><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-links">
+        <a href="index.html">Home</a><a href="per.html">Purdue Electric Racing</a><a href="cms.html">CMS Global</a><a href="nasa.html">NASA California Space Grant Consortium</a><a href="frc.html">FRC Team 2854</a><a href="immrsv.html">IMMRSV.IO</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:harsha.manamala@gmail.com">Email</a><a href="https://linkedin.com/in/harshamanamala" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/hmanamala" target="_blank" rel="noopener">GitHub</a><a href="assets/Harsha_Manamala_Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      </div>
+      <small>© <span id="year"></span> Harsha Manamala. Built with HTML, CSS &amp; Google &lt;model-viewer&gt;. Hosted on GitHub Pages.</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

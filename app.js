@@ -3,130 +3,69 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const root = document.documentElement;
 
   // ---------- Footer year ----------
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // ---------- Navigation: mobile menu + Projects dropdown ----------
+  // ---------- Navigation ----------
   const navToggle = $("#navToggle");
   const navMenu = $("#navMenu");
-  const projDD = $("#projDD");
-  const projBtn = $("#projBtn");
+  const dd = $(".dd");
+  const ddBtn = $(".dd-btn");
+  const isCollapsed = () => window.innerWidth <= 820;
 
   function setDropdown(open) {
-    if (!projDD || !projBtn) return;
-    projDD.classList.toggle("open", open);
-    projBtn.setAttribute("aria-expanded", String(open));
+    if (!dd || !ddBtn) return;
+    dd.classList.toggle("open", open);
+    ddBtn.setAttribute("aria-expanded", String(open));
   }
   function setMenu(open) {
     if (!navMenu || !navToggle) return;
     navMenu.classList.toggle("open", open);
     navToggle.setAttribute("aria-expanded", String(open));
     navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    if (!open) setDropdown(false);
+    root.classList.toggle("menu-open", open);
   }
 
   navToggle?.addEventListener("click", () => setMenu(!navMenu.classList.contains("open")));
-  projBtn?.addEventListener("click", (e) => {
+  ddBtn?.addEventListener("click", (e) => {
+    if (isCollapsed()) return; // sub-links are always visible in the mobile menu
     e.stopPropagation();
-    setDropdown(!projDD.classList.contains("open"));
+    setDropdown(!dd.classList.contains("open"));
+  });
+  // Hover support for mouse users on desktop
+  let ddTimer;
+  dd?.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse" || isCollapsed()) return;
+    clearTimeout(ddTimer);
+    setDropdown(true);
+  });
+  dd?.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse" || isCollapsed()) return;
+    ddTimer = setTimeout(() => setDropdown(false), 160);
   });
   document.addEventListener("click", (e) => {
-    if (projDD && !projDD.contains(e.target)) setDropdown(false);
-    if (navMenu && navToggle && !navMenu.contains(e.target) && !navToggle.contains(e.target)) setMenu(false);
+    if (dd && !dd.contains(e.target)) setDropdown(false);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (projDD?.classList.contains("open")) { setDropdown(false); projBtn.focus(); }
+    if (dd?.classList.contains("open")) { setDropdown(false); ddBtn.focus(); }
     else if (navMenu?.classList.contains("open")) { setMenu(false); navToggle.focus(); }
   });
-  window.addEventListener("resize", () => { if (window.innerWidth > 820) setMenu(false); });
-
-  // Plain nav links close the mobile menu
-  $$('#navMenu a').forEach((a) => a.addEventListener("click", () => { setDropdown(false); setMenu(false); }));
-
-  // Project dropdown links: open the matching accordion, then scroll to it
-  function openProject(id) {
-    const d = document.getElementById(id);
-    if (!d || d.tagName !== "DETAILS") return false;
-    d.open = true;
-    setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
-    return true;
-  }
-  $$("[data-open]").forEach((a) =>
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      openProject(a.dataset.open);
-      try { history.replaceState(null, "", "#" + a.dataset.open); } catch (_) {}
-    })
-  );
-  window.addEventListener("hashchange", () => openProject(location.hash.slice(1)));
-  if (location.hash.startsWith("#p-")) setTimeout(() => openProject(location.hash.slice(1)), 200);
-
-  // Active section highlight
-  const spyLinks = new Map();
-  $$('#navMenu a.nav-link[href^="#"]').forEach((a) => spyLinks.set(a.getAttribute("href").slice(1), a));
-  if (projBtn) spyLinks.set("projects", projBtn);
-  if ("IntersectionObserver" in window) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          const link = spyLinks.get(en.target.id);
-          spyLinks.forEach((l) => l.classList.remove("current"));
-          if (link) link.classList.add("current");
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    spyLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
-  }
-
-  // Scroll progress line
-  const bar = $("#progressLine");
-  let ticking = false;
-  function updateProgress() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    if (bar) bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
-    ticking = false;
-  }
-  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); } }, { passive: true });
-  updateProgress();
-
-  // ---------- Tabs (racing section) ----------
-  $$("[data-tabs]").forEach((list) => {
-    const tabs = $$('[role="tab"]', list);
-    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
-    function select(i, focus) {
-      tabs.forEach((t, k) => {
-        const on = k === i;
-        t.setAttribute("aria-selected", String(on));
-        t.tabIndex = on ? 0 : -1;
-        if (panels[k]) panels[k].hidden = !on;
-      });
-      panels.forEach((p, k) => { if (p && k !== i) $$("video", p).forEach((v) => v.pause()); });
-      if (focus) tabs[i].focus();
-      tabs[i].scrollIntoView?.({ block: "nearest", inline: "nearest" });
-    }
-    tabs.forEach((t, i) => {
-      t.addEventListener("click", () => select(i));
-      t.addEventListener("keydown", (e) => {
-        let n = null;
-        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
-        else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === "Home") n = 0;
-        else if (e.key === "End") n = tabs.length - 1;
-        if (n !== null) { e.preventDefault(); select(n, true); }
-      });
-    });
-    select(0);
+  window.addEventListener("resize", () => {
+    if (!isCollapsed()) setMenu(false);
+    else setDropdown(false);
   });
+  // Back/forward cache: make sure the mobile menu is closed when returning
+  window.addEventListener("pageshow", () => { setMenu(false); setDropdown(false); });
 
   // ---------- 3D viewers ----------
+  const ISO = "45deg 54.74deg"; // isometric: 45 degree azimuth, 35.26 degree elevation
   const DEFAULTS = {
     "camera-controls": "",
+    "camera-orbit": ISO + " auto",
     "touch-action": "pan-y",
     "auto-rotate-delay": "3000",
     "rotation-per-second": "12deg",
@@ -140,13 +79,17 @@
     "environment-image": "neutral",
     "interaction-prompt": "none",
   };
-  // Set before the model-viewer module upgrades the elements
+  // Applied before the model-viewer module upgrades the elements
   $$("model-viewer.stacked").forEach((v) => {
     Object.keys(DEFAULTS).forEach((k) => { if (!v.hasAttribute(k)) v.setAttribute(k, DEFAULTS[k]); });
     if (v.classList.contains("is-active")) v.setAttribute("auto-rotate", "");
   });
 
-  const rotateOn = { per: true, frc: true };
+  const groups = Array.from(new Set($$(".viewer").map((v) => v.dataset.group)));
+  const rotateOn = {};
+  const touchMode = {};
+  groups.forEach((g) => { rotateOn[g] = true; touchMode[g] = false; });
+
   const viewers = (g) => $$(`model-viewer[data-group="${g}"]`);
   const activeViewer = (g) => $(`model-viewer[data-group="${g}"].is-active`);
   const helpEl = (g) => document.getElementById(g + "Help");
@@ -196,7 +139,6 @@
       const src = viewer.getAttribute("src") || viewer.dataset.preloadSrc || "model.glb";
       errorBox.textContent = "";
       const t = document.createElement("strong");
-      t.style.color = "#fff";
       t.textContent = "3D model could not be loaded";
       const s = document.createElement("span");
       s.textContent = "Check that this file exists in the repository and that your browser supports WebGL:";
@@ -210,23 +152,31 @@
     viewer.addEventListener("contextmenu", (e) => e.preventDefault());
   });
 
-  // Fallback: preload siblings after 2s even if the load event was missed
-  setTimeout(() => { preload("per"); preload("frc"); }, 2000);
+  if (groups.length) {
+    // Preload siblings after 2s even if the load event was missed
+    setTimeout(() => groups.forEach(preload), 2000);
 
-  // If the model-viewer library never loads (offline, blocked CDN), say so
-  setTimeout(() => {
-    if (window.customElements && !customElements.get("model-viewer")) {
-      ["per", "frc"].forEach((g) => {
-        const box = document.getElementById(g + "Error");
-        if (!box) return;
-        box.textContent = "The 3D viewer library could not be loaded. Check your internet connection and reload the page.";
-        box.classList.remove("hidden");
-      });
-    }
-  }, 8000);
+    // If the viewer library never loads (offline, blocked CDN), say so
+    setTimeout(() => {
+      if (window.customElements && !customElements.get("model-viewer")) {
+        groups.forEach((g) => {
+          const box = document.getElementById(g + "Error");
+          if (!box) return;
+          box.textContent = "The 3D viewer library could not be loaded. Check your internet connection and reload the page.";
+          box.classList.remove("hidden");
+        });
+      }
+    }, 8000);
+
+    // Auto-hide the help overlay if nobody touches the viewer
+    groups.forEach((g) => {
+      const h = helpEl(g);
+      if (h) setTimeout(() => h.classList.add("dismissed"), 9000);
+    });
+  }
 
   // Model switcher: stacked viewers, camera angle carried over, no src swapping
-  $$(".switch-btn").forEach((btn) => {
+  $$(".model-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const g = btn.dataset.group;
       const cur = activeViewer(g);
@@ -243,12 +193,12 @@
         } catch (_) {}
       }
 
-      $$(".switch-btn", btn.closest(".seg")).forEach((b) => {
+      $$(".model-btn", btn.parentElement).forEach((b) => {
         b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
+        b.setAttribute("aria-pressed", "false");
       });
       btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
+      btn.setAttribute("aria-pressed", "true");
 
       viewers(g).forEach((v) => { v.classList.remove("is-active"); v.removeAttribute("auto-rotate"); });
       next.classList.add("is-active");
@@ -263,7 +213,6 @@
   });
 
   // Toolbar buttons
-  const touchMode = { per: false, frc: false };
   const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   $$('.tool[data-action="touch"]').forEach((b) => { b.hidden = !coarse; });
   $$('.tool[data-action="fullscreen"]').forEach((b) => { if (!fsEnabled) b.hidden = true; });
@@ -281,7 +230,7 @@
         if (rotateOn[g]) v.setAttribute("auto-rotate", "");
         updateRotateButton(g);
       } else if (action === "reset") {
-        v.cameraOrbit = "auto auto auto";
+        v.cameraOrbit = ISO + " auto";
         v.cameraTarget = "auto auto auto";
         v.fieldOfView = "auto";
         v.jumpCameraToGoal();
@@ -319,12 +268,6 @@
       v.cameraTarget = "auto auto auto";
       v.cameraOrbit = sel.value + " auto";
     });
-  });
-
-  // Auto-hide the help overlay if nobody touches the viewer
-  ["per", "frc"].forEach((g) => {
-    const h = helpEl(g);
-    if (h) setTimeout(() => h.classList.add("dismissed"), 9000);
   });
 
   // ---------- Graceful fallbacks for missing media ----------
