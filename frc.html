@@ -28,7 +28,6 @@
             <a href="cms.html"><b>CMS Global</b><span>Computational Fluid Dynamics Intern</span></a>
             <a href="nasa.html"><b>NASA California Space Grant Consortium</b><span>Autonomous Rover Engineering Intern</span></a>
             <a href="frc.html" aria-current="page"><b>FRC Team 2854</b><span>Team Captain &amp; Mentor, “The Prototypes”</span></a>
-            <a href="immrsv.html"><b>IMMRSV.IO</b><span>Business Development &amp; QA Engineering Intern</span></a>
           </div>
         </div>
         <a href="projects.html" class="nav-link">Projects</a>
@@ -48,15 +47,26 @@
       </div>
     </section>
 
+    <section class="stats-wrap">
+      <div class="container">
+        <div class="stats">
+          <div class="stat"><b>60+</b><span>Students led across subteams</span></div>
+          <div class="stat"><b>100+</b><span>Future engineers trained</span></div>
+          <div class="stat"><b>2024</b><span>FRC World Championships</span></div>
+          <div class="stat"><b>2nd</b><span>Championship trip in team history</span></div>
+        </div>
+      </div>
+    </section>
+
     <section class="block">
       <div class="container">
         <div class="block-head"><h2>3D CAD</h2><p>Interactive assemblies from the 2025 season robot. Each model opens in an isometric view.</p></div>
-      <div class="viewer" data-group="frc">
-        <div class="v-top">
-          <div class="models" aria-label="CAD assembly selector">
-            <button class="model-btn active" data-group="frc" data-target="frcViewer00" data-label="FRC 2854: Drivetrain Assembly (2.59 MB)" data-desc="Competition drivetrain &amp; chassis CAD assembly (Draco-compressed from 236 MB with zero mesh simplification)." aria-pressed="true">Drivetrain Assembly</button>
-            <button class="model-btn" data-group="frc" data-target="frcViewer01" data-label="FRC 2854: Elevator Assembly (2.63 MB)" data-desc="Competition elevator mechanism CAD assembly (Draco-compressed from 82.6 MB)." aria-pressed="false">Elevator Assembly <span class="load-dot" data-dot-for="frcViewer01" title="Preloading in background"></span></button>
-          </div>
+        <div class="viewer" data-group="frc">
+          <div class="v-top">
+            <div class="models" aria-label="CAD assembly selector">
+              <button class="model-btn active" data-group="frc" data-target="frcViewer00" data-label="FRC 2854: Drivetrain Assembly (2.59 MB)" data-desc="Competition drivetrain &amp; chassis CAD assembly (Draco-compressed from 236 MB with zero mesh simplification)." aria-pressed="true">Drivetrain Assembly</button>
+              <button class="model-btn" data-group="frc" data-target="frcViewer01" data-label="FRC 2854: Elevator Assembly (2.63 MB)" data-desc="Competition elevator mechanism CAD assembly (Draco-compressed from 82.6 MB)." aria-pressed="false">Elevator Assembly <span class="load-dot" data-dot-for="frcViewer01" title="Preloading in background"></span></button>
+            </div>
           <div class="v-tools">
             <select class="select" data-viewselect data-group="frc" aria-label="Jump to view">
               <option value="">Jump to view</option>
@@ -73,22 +83,22 @@
             <button class="tool" data-action="fullscreen" data-group="frc">Fullscreen</button>
             <button class="tool" data-action="help" data-group="frc" aria-label="Show controls help">? Controls</button>
           </div>
-        </div>
-        <div class="v-stage" id="frcStage">
-          <model-viewer id="frcViewer00" class="stacked is-active" data-group="frc" src="assets/models/2025-00-opt.glb" alt="FRC Team 2854 Drivetrain Assembly" shadow-intensity="0.6" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
-          <model-viewer id="frcViewer01" class="stacked" data-group="frc" data-preload-src="assets/models/2025-01-opt.glb" alt="FRC Team 2854 Elevator Assembly" shadow-intensity="0.6" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
+          </div>
+          <div class="v-stage" id="frcStage">
+            <model-viewer id="frcViewer00" class="stacked is-active" data-group="frc" src="assets/models/2025-00-opt.glb" alt="FRC Team 2854 Drivetrain Assembly" shadow-intensity="0.6" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
+            <model-viewer id="frcViewer01" class="stacked" data-group="frc" data-preload-src="assets/models/2025-01-opt.glb" alt="FRC Team 2854 Elevator Assembly" shadow-intensity="0.6" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
           <div class="help" id="frcHelp" aria-hidden="true">
-          <div class="help-item"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><b>Rotate</b><span>Left-click and drag, or drag with one finger</span></div>
-          <div class="help-item"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 3v7M12 10h5"/></svg><b>Pan</b><span>Right-click and drag, Shift + drag, or two fingers</span></div>
-          <div class="help-item"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></svg><b>Zoom</b><span>Scroll wheel, or pinch on a touchscreen</span></div>
+            <div class="help-item"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><b>Rotate</b><span>Left-click and drag, or drag with one finger</span></div>
+            <div class="help-item"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 3v7M12 10h5"/></svg><b>Pan</b><span>Right-click and drag, Shift + drag, or two fingers</span></div>
+            <div class="help-item"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></svg><b>Zoom</b><span>Scroll wheel, or pinch on a touchscreen</span></div>
+          </div>
+            <div class="v-error hidden" id="frcError"></div>
+          </div>
+          <div class="v-foot">
+            <div><strong id="frcLabel">FRC 2854: Drivetrain Assembly (2.59 MB)</strong><p id="frcDesc">Competition drivetrain &amp; chassis CAD assembly (Draco-compressed from 236 MB with zero mesh simplification).</p></div>
+            <span class="v-hint">Opens in isometric view. Drag to rotate, right-drag or two fingers to pan, scroll or pinch to zoom.</span>
+          </div>
         </div>
-          <div class="v-error hidden" id="frcError"></div>
-        </div>
-        <div class="v-foot">
-          <div><strong id="frcLabel">FRC 2854: Drivetrain Assembly (2.59 MB)</strong><p id="frcDesc">Competition drivetrain &amp; chassis CAD assembly (Draco-compressed from 236 MB with zero mesh simplification).</p></div>
-          <span class="v-hint">Opens in isometric view. Drag to rotate, right-drag or two fingers to pan, scroll or pinch to zoom.</span>
-        </div>
-      </div>
       </div>
     </section>
 
@@ -108,7 +118,7 @@
 
     <section class="block">
       <div class="container index">
-        <a href="immrsv.html"><h3>IMMRSV.IO</h3><p class="small">Next experience</p><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="projects.html"><h3>Projects</h3><p class="small">Next</p><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </section>
   </main>
@@ -116,7 +126,7 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-links">
-        <a href="index.html">Home</a><a href="per.html">Purdue Electric Racing</a><a href="cms.html">CMS Global</a><a href="nasa.html">NASA California Space Grant Consortium</a><a href="frc.html">FRC Team 2854</a><a href="immrsv.html">IMMRSV.IO</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+        <a href="index.html">Home</a><a href="per.html">Purdue Electric Racing</a><a href="cms.html">CMS Global</a><a href="nasa.html">NASA California Space Grant Consortium</a><a href="frc.html">FRC Team 2854</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a>
       </div>
       <div class="footer-links">
         <a href="mailto:harsha.manamala@gmail.com">Email</a><a href="https://linkedin.com/in/harshamanamala" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/hmanamala" target="_blank" rel="noopener">GitHub</a><a href="assets/Harsha_Manamala_Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>

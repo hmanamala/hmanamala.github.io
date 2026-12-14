@@ -108,6 +108,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stat b { display: block; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 300; letter-spacing: -.05em; line-height: 1; margin-bottom: .6rem; }
 .stat span { font-size: .88rem; color: var(--muted); }
 
+.stats-wrap .stats { border-top: 0; }
+
 /* Blocks */
 .block { padding: clamp(3rem, 7vw, 5.5rem) 0; border-bottom: 1px solid var(--line); }
 .block:last-of-type { border-bottom: 0; }

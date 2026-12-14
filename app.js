@@ -78,6 +78,9 @@
     "exposure": "1.05",
     "environment-image": "neutral",
     "interaction-prompt": "none",
+    // Load immediately instead of waiting until the viewer scrolls into view
+    "loading": "eager",
+    "reveal": "auto",
   };
   // Applied before the model-viewer module upgrades the elements
   $$("model-viewer.stacked").forEach((v) => {
@@ -128,10 +131,7 @@
     });
     viewer.addEventListener("load", () => {
       dot?.classList.add("ready");
-      if (viewer.classList.contains("is-active")) {
-        errorBox?.classList.add("hidden");
-        preload(g);
-      }
+      if (viewer.classList.contains("is-active")) errorBox?.classList.add("hidden");
     });
     viewer.addEventListener("error", () => {
       dot?.classList.add("ready");
@@ -153,8 +153,8 @@
   });
 
   if (groups.length) {
-    // Preload siblings after 2s even if the load event was missed
-    setTimeout(() => groups.forEach(preload), 2000);
+    // Preload every model in every group immediately on page load
+    groups.forEach(preload);
 
     // If the viewer library never loads (offline, blocked CDN), say so
     setTimeout(() => {
@@ -288,10 +288,32 @@
     if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) show();
   });
 
+  // ---------- Videos: muted, looping, autoplay ----------
+  // Browsers only allow autoplay when the video is muted and inline.
+  // Videos pause when scrolled out of view and resume when visible again.
   $$(".video-wrap video").forEach((video) => {
     const ph = $(".placeholder", video.parentElement);
     const missing = () => ph?.classList.remove("hidden");
     video.addEventListener("error", missing);
     $("source", video)?.addEventListener("error", missing);
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    ["muted", "loop", "autoplay", "playsinline"].forEach((a) => video.setAttribute(a, ""));
+    video.removeAttribute("controls");
+
+    const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) play(); else video.pause(); });
+      }, { threshold: 0.15 }).observe(video);
+    } else {
+      play();
+    }
+    video.addEventListener("canplay", () => { if (!video.paused) return; const r = video.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) play(); });
   });
 })();

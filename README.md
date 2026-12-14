@@ -9,6 +9,12 @@ Drop your local files into the matching folders below before pushing to GitHub:
 ```text
 hmanamala.github.io/
 ├── index.html
+├── per.html
+├── cms.html
+├── nasa.html
+├── frc.html
+├── projects.html
+├── contact.html
 ├── styles.css
 ├── app.js
 └── assets/
@@ -28,13 +34,14 @@ hmanamala.github.io/
         ├── per-composites.jpg
         ├── foam-nesting.png
         ├── sar-drone.png
+        ├── sign-language-glove.jpg
         ├── cms-comsol.png
         └── venus-rover.png
 ```
 
 ## Updating the Site Later
 
-Whenever you add/rename assets or edit `index.html`, run from inside this folder:
+Whenever you add/rename assets or edit the site, run from inside this folder:
 
 ```powershell
 git add .
@@ -43,3 +50,11 @@ git push
 ```
 
 GitHub Pages automatically rebuilds your live site within ~1–2 minutes.
+
+To remove the old IMMRSV page from the repo, delete `immrsv.html` and push:
+
+```powershell
+git rm immrsv.html
+git commit -m "Remove IMMRSV page"
+git push
+```
