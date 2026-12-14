@@ -4,6 +4,24 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const root = document.documentElement;
+  const idle = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // Connection / device hints used to decide whether to fetch the big model early
+  const conn = navigator.connection || {};
+  const saveData = !!conn.saveData || /^(slow-2g|2g|3g)$/.test(conn.effectiveType || "");
+  const phone = !!(window.matchMedia && window.matchMedia("(pointer: coarse) and (max-width: 820px)").matches);
+  const skipHeavy = saveData || phone;
+  const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // Hide an element; if that leaves its parent empty, hide the whole section too
+  function hideItem(item) {
+    if (!item || item.classList.contains("hidden")) return;
+    item.classList.add("hidden");
+    const parent = item.parentElement;
+    if (!parent || parent === document.body) return;
+    const allHidden = Array.from(parent.children).every((c) => c.classList.contains("hidden"));
+    if (allHidden) hideItem(parent.closest(".block") || parent);
+  }
 
   // ---------- Footer year ----------
   const yearEl = $("#year");
@@ -61,7 +79,77 @@
   // Back/forward cache: make sure the mobile menu is closed when returning
   window.addEventListener("pageshow", () => { setMenu(false); setDropdown(false); });
 
-  // ---------- 3D viewers ----------
+  // ---------- Homepage hero model: isometric start, one slow revolution, settle ----------
+  const heroFig = $(".hero-model");
+  const hero = $(".hero-stage model-viewer");
+  if (hero) {
+    // Testing aid: index.html?orient=0deg%2090deg%200deg overrides the model orientation
+    const override = new URLSearchParams(location.search).get("orient");
+    if (override) hero.setAttribute("orientation", override);
+
+    const START = 45;      // isometric azimuth (degrees)
+    const PHI = 54.74;     // isometric polar angle (degrees)
+    const HOLD = 1000;     // ms to sit still before revolving
+    const DUR = 20000;     // ms for one full revolution
+    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+    let raf = 0, last = 0, elapsed = 0, started = false, stopped = reduceMotion, inView = true;
+
+    const setOrbit = (theta) => { hero.cameraOrbit = theta.toFixed(2) + "deg " + PHI + "deg auto"; };
+    const stop = () => { stopped = true; cancelAnimationFrame(raf); raf = 0; };
+    function frame(now) {
+      raf = 0;
+      if (stopped || !inView || document.hidden) { last = 0; return; }
+      if (!last) last = now;
+      elapsed += now - last;
+      last = now;
+      if (elapsed >= HOLD) {
+        const p = Math.min(1, (elapsed - HOLD) / DUR);
+        setOrbit(START + 360 * ease(p));
+        if (p >= 1) {
+          // 405deg and 45deg are the same view, so snapping back is invisible
+          stopped = true;
+          hero.cameraOrbit = START + "deg " + PHI + "deg auto";
+          hero.jumpCameraToGoal();
+          return;
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    const resume = () => { if (started && !stopped && inView && !document.hidden && !raf) { last = 0; raf = requestAnimationFrame(frame); } };
+
+    hero.addEventListener("load", () => {
+      started = true;
+      resume();
+      setTimeout(prefetchRest, 1500); // hero model is first; everything else follows
+    }, { once: true });
+    ["pointerdown", "wheel", "touchstart", "keydown"].forEach((ev) => hero.addEventListener(ev, stop, { passive: true }));
+    hero.addEventListener("error", () => {
+      heroFig?.remove();
+      $(".hero-split")?.classList.add("solo");
+    });
+    const stage = $(".hero-stage");
+    if (stage && "IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        inView = e.isIntersecting;
+        if (inView) resume(); else { cancelAnimationFrame(raf); raf = 0; last = 0; }
+      }).observe(stage);
+    }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; last = 0; } else resume(); });
+  }
+
+  // After the hero model, quietly warm the browser cache with the other pages' models
+  async function prefetchRest() {
+    if (!heroFig || saveData) return;
+    const list = (heroFig.dataset.prefetch || "").split(/\s+/).filter(Boolean);
+    if (!skipHeavy) list.push(...(heroFig.dataset.prefetchHeavy || "").split(/\s+/).filter(Boolean));
+    for (const url of list) {
+      await idle(800);
+      try { const r = await fetch(url, { priority: "low" }); await r.blob(); } catch (_) {}
+    }
+  }
+
+  // ---------- 3D CAD viewers (per / frc pages) ----------
   const ISO = "45deg 54.74deg"; // isometric: 45 degree azimuth, 35.26 degree elevation
   const DEFAULTS = {
     "camera-controls": "",
@@ -78,7 +166,6 @@
     "exposure": "1.05",
     "environment-image": "neutral",
     "interaction-prompt": "none",
-    // Load immediately instead of waiting until the viewer scrolls into view
     "loading": "eager",
     "reveal": "auto",
   };
@@ -91,6 +178,7 @@
   const groups = Array.from(new Set($$(".viewer").map((v) => v.dataset.group)));
   const rotateOn = {};
   const touchMode = {};
+  const inView = {};
   groups.forEach((g) => { rotateOn[g] = true; touchMode[g] = false; });
 
   const viewers = (g) => $$(`model-viewer[data-group="${g}"]`);
@@ -102,17 +190,30 @@
     const b = $(`.tool[data-action="rotate"][data-group="${g}"]`);
     if (b) b.textContent = rotateOn[g] ? "Auto-rotate: on" : "Auto-rotate: off";
   }
+  // Only the active, on-screen viewer is ever allowed to spin
+  function syncRotate(g) {
+    viewers(g).forEach((v) => v.removeAttribute("auto-rotate"));
+    const v = activeViewer(g);
+    if (v && rotateOn[g] && inView[g] !== false && !document.hidden) v.setAttribute("auto-rotate", "");
+  }
   function stopRotate(g) {
     if (!rotateOn[g]) return;
     rotateOn[g] = false;
-    viewers(g).forEach((v) => v.removeAttribute("auto-rotate"));
+    syncRotate(g);
     updateRotateButton(g);
   }
   function dismissHelp(g) { helpEl(g)?.classList.add("dismissed"); }
-  function preload(g) {
-    viewers(g).forEach((v) => {
-      const s = v.dataset.preloadSrc;
-      if (s && !v.getAttribute("src")) v.setAttribute("src", s);
+  function ensureSrc(v) {
+    const s = v.dataset.preloadSrc;
+    if (s && !v.getAttribute("src")) v.setAttribute("src", s);
+  }
+  function whenSettled(v, timeout = 30000) {
+    return new Promise((res) => {
+      if (v.loaded === true) return res();
+      const done = () => res();
+      v.addEventListener("load", done, { once: true });
+      v.addEventListener("error", done, { once: true });
+      setTimeout(done, timeout);
     });
   }
 
@@ -135,27 +236,28 @@
     });
     viewer.addEventListener("error", () => {
       dot?.classList.add("ready");
-      if (!viewer.classList.contains("is-active") || !errorBox) return;
-      const src = viewer.getAttribute("src") || viewer.dataset.preloadSrc || "model.glb";
-      errorBox.textContent = "";
-      const t = document.createElement("strong");
-      t.textContent = "3D model could not be loaded";
-      const s = document.createElement("span");
-      s.textContent = "Check that this file exists in the repository and that your browser supports WebGL:";
-      const c = document.createElement("code");
-      c.textContent = src;
-      errorBox.append(t, s, c);
-      errorBox.classList.remove("hidden");
+      // A model whose file is missing simply disappears; its tab is hidden too.
+      const btn = $(`.model-btn[data-target="${viewer.id}"]`);
+      btn?.classList.add("hidden");
+      if (!viewer.classList.contains("is-active")) return;
+      const next = $$(`.model-btn[data-group="${g}"]`).find((b) => !b.classList.contains("hidden"));
+      if (next) next.click();
+      else hideItem(viewer.closest(".block"));
     });
     viewer.addEventListener("pointerdown", () => { stopRotate(g); dismissHelp(g); });
     viewer.addEventListener("wheel", () => dismissHelp(g), { passive: true });
     viewer.addEventListener("contextmenu", (e) => e.preventDefault());
   });
 
-  if (groups.length) {
-    // Preload every model in every group immediately on page load
-    groups.forEach(preload);
+  // Pause spinning whenever a viewer is off screen or the tab is hidden
+  $$(".v-stage").forEach((stage) => {
+    const g = stage.id.replace(/Stage$/, "");
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver(([e]) => { inView[g] = e.isIntersecting; syncRotate(g); }).observe(stage);
+  });
+  document.addEventListener("visibilitychange", () => groups.forEach(syncRotate));
 
+  if (groups.length) {
     // If the viewer library never loads (offline, blocked CDN), say so
     setTimeout(() => {
       if (window.customElements && !customElements.get("model-viewer")) {
@@ -183,7 +285,7 @@
       const next = document.getElementById(btn.dataset.target);
       if (!next || cur === next) return;
 
-      if (!next.getAttribute("src") && next.dataset.preloadSrc) next.setAttribute("src", next.dataset.preloadSrc);
+      ensureSrc(next);
 
       if (cur && typeof cur.getCameraOrbit === "function") {
         try {
@@ -200,9 +302,9 @@
       btn.classList.add("active");
       btn.setAttribute("aria-pressed", "true");
 
-      viewers(g).forEach((v) => { v.classList.remove("is-active"); v.removeAttribute("auto-rotate"); });
+      viewers(g).forEach((v) => v.classList.remove("is-active"));
       next.classList.add("is-active");
-      if (rotateOn[g]) next.setAttribute("auto-rotate", "");
+      syncRotate(g);
 
       document.getElementById(g + "Error")?.classList.add("hidden");
       const label = document.getElementById(g + "Label");
@@ -226,8 +328,7 @@
 
       if (action === "rotate") {
         rotateOn[g] = !rotateOn[g];
-        viewers(g).forEach((x) => x.removeAttribute("auto-rotate"));
-        if (rotateOn[g]) v.setAttribute("auto-rotate", "");
+        syncRotate(g);
         updateRotateButton(g);
       } else if (action === "reset") {
         v.cameraOrbit = ISO + " auto";
@@ -270,50 +371,86 @@
     });
   });
 
-  // ---------- Graceful fallbacks for missing media ----------
-  $$("img[data-ph]").forEach((img) => {
-    const show = () => {
-      if (!img.isConnected) return;
-      const box = document.createElement("div");
-      box.className = "img-fallback";
-      const code = document.createElement("span");
-      code.className = "ph-code";
-      code.textContent = img.getAttribute("src");
-      const note = document.createElement("span");
-      note.innerHTML = img.dataset.ph;
-      box.append(code, note);
-      img.replaceWith(box);
-    };
-    img.addEventListener("error", show);
-    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) show();
+  // ---------- Missing images simply disappear (and reappear automatically once the file exists) ----------
+  $$("figure img, .media img").forEach((img) => {
+    const miss = () => hideItem(img.closest("figure, .media"));
+    img.addEventListener("error", miss);
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) miss();
   });
 
-  // ---------- Videos: muted, looping, autoplay ----------
-  // Browsers only allow autoplay when the video is muted and inline.
-  // Videos pause when scrolled out of view and resume when visible again.
-  $$(".video-wrap video").forEach((video) => {
-    const ph = $(".placeholder", video.parentElement);
-    const missing = () => ph?.classList.remove("hidden");
-    video.addEventListener("error", missing);
-    $("source", video)?.addEventListener("error", missing);
-
+  // ---------- Videos: muted + looping, play only while visible ----------
+  const videos = $$(".video-wrap video");
+  videos.forEach((video) => {
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
-    video.autoplay = true;
     video.playsInline = true;
-    video.preload = "auto";
-    ["muted", "loop", "autoplay", "playsinline"].forEach((a) => video.setAttribute(a, ""));
+    ["muted", "loop", "playsinline"].forEach((a) => video.setAttribute(a, ""));
     video.removeAttribute("controls");
+    video._vis = false;
 
-    const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+    const miss = () => hideItem(video.closest("article") || video.closest(".video-wrap"));
+    video.addEventListener("error", miss);
+    $$("source", video).forEach((s) => s.addEventListener("error", miss));
+
+    const sync = () => {
+      if (video._vis && !document.hidden) { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+      else video.pause();
+    };
+    video._sync = sync;
+    video.addEventListener("canplay", sync);
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        entries.forEach((en) => { if (en.isIntersecting) play(); else video.pause(); });
-      }, { threshold: 0.15 }).observe(video);
+      new IntersectionObserver(([e]) => { video._vis = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(video);
     } else {
-      play();
+      video._vis = true;
     }
-    video.addEventListener("canplay", () => { if (!video.paused) return; const r = video.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) play(); });
   });
+  document.addEventListener("visibilitychange", () => videos.forEach((v) => v._sync && v._sync()));
+
+  // Lazy videos are fetched one at a time, only after the CAD models have finished
+  async function loadLazyVideos() {
+    for (const video of $$("video[data-lazy]")) {
+      const srcEl = $("source[data-src]", video);
+      if (!srcEl || srcEl.getAttribute("src")) continue;
+      await new Promise((res) => {
+        const done = () => res();
+        video.addEventListener("canplaythrough", done, { once: true });
+        video.addEventListener("error", done, { once: true });
+        srcEl.addEventListener("error", done, { once: true });
+        setTimeout(done, 20000);
+        srcEl.src = srcEl.dataset.src;
+        video.preload = "auto";
+        video.load();
+      });
+      await idle(500);
+    }
+  }
+
+  // ---------- Staged loading: active model first, then the rest, then videos ----------
+  let videosStarted = false;
+  const startVideos = () => { if (videosStarted) return; videosStarted = true; loadLazyVideos(); };
+
+  async function stagedLoad() {
+    await Promise.all($$("model-viewer.stacked.is-active").map((v) => whenSettled(v)));
+    for (const v of $$("model-viewer.stacked:not(.is-active)")) {
+      if (v.hasAttribute("data-heavy") && skipHeavy) {
+        // Phones / data saver: this one loads when its tab is tapped
+        $(`.load-dot[data-dot-for="${v.id}"]`)?.classList.add("ready");
+        continue;
+      }
+      await idle(400);
+      ensureSrc(v);
+      await whenSettled(v);
+    }
+    await idle(600);
+    startVideos();
+  }
+
+  if (groups.length) {
+    stagedLoad();
+    setTimeout(startVideos, 45000); // safety net on very slow connections
+  } else if ($("video[data-lazy]")) {
+    if (document.readyState === "complete") setTimeout(startVideos, 800);
+    else window.addEventListener("load", () => setTimeout(startVideos, 800), { once: true });
+  }
 })();

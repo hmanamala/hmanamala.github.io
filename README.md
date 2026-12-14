@@ -35,6 +35,7 @@ hmanamala.github.io/
         ├── foam-nesting.png
         ├── sar-drone.png
         ├── sign-language-glove.jpg
+        ├── og-preview.png          (1200x630 link-preview card)
         ├── cms-comsol.png
         └── venus-rover.png
 ```
