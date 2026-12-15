@@ -79,14 +79,14 @@
   // Back/forward cache: make sure the mobile menu is closed when returning
   window.addEventListener("pageshow", () => { setMenu(false); setDropdown(false); });
 
+  // Testing aid: add ?orient=0deg%2090deg%200deg to any page URL to override the orientation of every 3D model on it
+  const orientOverride = new URLSearchParams(location.search).get("orient");
+  if (orientOverride) $$("model-viewer").forEach((v) => v.setAttribute("orientation", orientOverride));
+
   // ---------- Homepage hero model: isometric start, one slow revolution, settle ----------
   const heroFig = $(".hero-model");
   const hero = $(".hero-stage model-viewer");
   if (hero) {
-    // Testing aid: index.html?orient=0deg%2090deg%200deg overrides the model orientation
-    const override = new URLSearchParams(location.search).get("orient");
-    if (override) hero.setAttribute("orientation", override);
-
     const START = 45;      // isometric azimuth (degrees)
     const PHI = 54.74;     // isometric polar angle (degrees)
     const HOLD = 1000;     // ms to sit still before revolving
