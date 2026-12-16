@@ -17,7 +17,9 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Harsha Manamala signature" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'%3EHM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/images/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -74,7 +76,7 @@
         <div class="viewer" data-group="per">
           <div class="v-top">
             <div class="models" aria-label="CAD assembly selector">
-              <button class="model-btn active" data-group="per" data-target="perViewerAero" data-label="PER27 Aero &amp; Bodywork Assembly (1.81 MB)" data-desc="Full aerodynamic package including front wing, rear wing, undertray, nosecone, and sidepods." aria-pressed="true">PER27 Aero &amp; Bodywork</button>
+              <button class="model-btn active" data-group="per" data-target="perViewerAero" data-label="PER27 Aero Package (1.81 MB)" data-desc="Front wing, rear wing, undertray, diffuser, and whiskers." aria-pressed="true">PER27 Aero</button>
               <button class="model-btn" data-group="per" data-target="perViewerBodywork" data-label="PER27 Bodywork Only (113 KB)" data-desc="Composite nosecone and sidepod flow-conditioning panels designed and manufactured in-house." aria-pressed="false">PER27 Bodywork <span class="load-dot" data-dot-for="perViewerBodywork" title="Preloading in background"></span></button>
               <button class="model-btn" data-group="per" data-target="perViewerFull" data-label="PER26 Full Vehicle Assembly (21.6 MB)" data-desc="Complete FSAE EV chassis, suspension, powertrain packaging, and aero assembly (Draco-compressed from 736 MB)." aria-pressed="false">PER26 Full Vehicle <span class="load-dot" data-dot-for="perViewerFull" title="Preloading in background"></span></button>
             </div>
@@ -82,9 +84,9 @@
             <select class="select" data-viewselect data-group="per" aria-label="Jump to view">
               <option value="">Jump to view</option>
               <option value="45deg 54.74deg">Isometric</option>
-              <option value="0deg 75deg">Front</option>
-              <option value="90deg 75deg">Side</option>
-              <option value="180deg 75deg">Rear</option>
+              <option value="0deg 75deg" data-rel>Front</option>
+              <option value="90deg 75deg" data-rel>Side</option>
+              <option value="180deg 75deg" data-rel>Rear</option>
               <option value="30deg 0deg">Top</option>
               <option value="30deg 180deg">Underside</option>
             </select>
@@ -96,9 +98,9 @@
           </div>
           </div>
           <div class="v-stage" id="perStage">
-            <model-viewer id="perViewerAero" orientation="0deg -90deg 0deg" class="stacked is-active" data-group="per" src="assets/models/per27-aero.glb" alt="PER27 Aero and Bodywork 3D CAD Assembly" shadow-intensity="0.6" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
-            <model-viewer id="perViewerBodywork" orientation="0deg -90deg 0deg" class="stacked" data-group="per" data-preload-src="assets/models/per27-bodywork.glb" alt="PER27 Bodywork 3D CAD Assembly" shadow-intensity="0.6" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
-            <model-viewer id="perViewerFull" orientation="0deg -90deg 0deg" class="stacked" data-heavy data-group="per" data-preload-src="assets/models/per26-full.glb" alt="PER26 Full Vehicle 3D CAD Assembly" shadow-intensity="0" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
+            <model-viewer id="perViewerAero" orientation="0deg -90deg 0deg" data-view-offset="98" class="stacked is-active" data-group="per" src="assets/models/per27-aero.glb" alt="PER27 Aero Package 3D CAD Assembly" shadow-intensity="0.6" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
+            <model-viewer id="perViewerBodywork" orientation="0deg -90deg 0deg" data-view-offset="90" class="stacked" data-group="per" data-preload-src="assets/models/per27-bodywork.glb" alt="PER27 Bodywork 3D CAD Assembly" shadow-intensity="0.6" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
+            <model-viewer id="perViewerFull" orientation="0deg -90deg 0deg" data-view-offset="90" class="stacked" data-heavy data-group="per" data-preload-src="assets/models/per26-full.glb" alt="PER26 Full Vehicle 3D CAD Assembly" shadow-intensity="0" loading="eager"><div class="progress" slot="progress-bar"><i></i></div></model-viewer>
           <div class="help" id="perHelp" aria-hidden="true">
             <div class="help-item"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><b>Rotate</b><span>Left-click and drag, or drag with one finger</span></div>
             <div class="help-item"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 3v7M12 10h5"/></svg><b>Pan</b><span>Right-click and drag, Shift + drag, or two fingers</span></div>
@@ -107,7 +109,7 @@
             <div class="v-error hidden" id="perError"></div>
           </div>
           <div class="v-foot">
-            <div><strong id="perLabel">PER27 Aero &amp; Bodywork Assembly (1.81 MB)</strong><p id="perDesc">Full aerodynamic package including front wing, rear wing, undertray, nosecone, and sidepods.</p></div>
+            <div><strong id="perLabel">PER27 Aero Package (1.81 MB)</strong><p id="perDesc">Front wing, rear wing, undertray, diffuser, and whiskers.</p></div>
             <span class="v-hint">Opens in isometric view. Drag to rotate, right-drag or two fingers to pan, scroll or pinch to zoom.</span>
           </div>
         </div>

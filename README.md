@@ -17,6 +17,7 @@ hmanamala.github.io/
 ├── contact.html
 ├── styles.css
 ├── app.js
+├── favicon.ico
 └── assets/
     ├── Harsha_Manamala_Resume.pdf
     ├── models/
@@ -36,6 +37,9 @@ hmanamala.github.io/
         ├── sar-drone.png
         ├── sign-language-glove.jpg
         ├── og-preview.png          (1200x630 link-preview card)
+        ├── favicon.svg
+        ├── favicon-32.png
+        ├── apple-touch-icon.png
         ├── cms-comsol.png
         └── venus-rover.png
 ```
@@ -52,10 +56,3 @@ git push
 
 GitHub Pages automatically rebuilds your live site within ~1–2 minutes.
 
-To remove the old IMMRSV page from the repo, delete `immrsv.html` and push:
-
-```powershell
-git rm immrsv.html
-git commit -m "Remove IMMRSV page"
-git push
-```

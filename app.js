@@ -150,6 +150,10 @@
   }
 
   // ---------- 3D CAD viewers (per / frc pages) ----------
+  // Jump-to-view offsets: each model can carry a data-view-offset (degrees) so Front/Side/Rear line up with
+  // its own axes. Testing aid: add ?viewoff=95 to a page URL to try a different offset on every model.
+  const viewOffOverride = parseFloat(new URLSearchParams(location.search).get("viewoff"));
+  const viewOffset = (v) => (isNaN(viewOffOverride) ? parseFloat(v.dataset.viewOffset) || 0 : viewOffOverride);
   const ISO = "45deg 54.74deg"; // isometric: 45 degree azimuth, 35.26 degree elevation
   const DEFAULTS = {
     "camera-controls": "",
@@ -305,6 +309,8 @@
       viewers(g).forEach((v) => v.classList.remove("is-active"));
       next.classList.add("is-active");
       syncRotate(g);
+      const viewSel = $(`select[data-viewselect][data-group="${g}"]`);
+      if (viewSel) viewSel.selectedIndex = 0;
 
       document.getElementById(g + "Error")?.classList.add("hidden");
       const label = document.getElementById(g + "Label");
@@ -366,8 +372,11 @@
       if (!v || !sel.value) return;
       stopRotate(g);
       dismissHelp(g);
+      const [az, pol] = sel.value.split(" ");
+      const rel = sel.selectedOptions[0] && sel.selectedOptions[0].hasAttribute("data-rel");
+      const theta = parseFloat(az) + (rel ? viewOffset(v) : 0);
       v.cameraTarget = "auto auto auto";
-      v.cameraOrbit = sel.value + " auto";
+      v.cameraOrbit = theta.toFixed(1) + "deg " + pol + " auto";
     });
   });
 
@@ -391,7 +400,8 @@
 
     const miss = () => hideItem(video.closest("article") || video.closest(".video-wrap"));
     video.addEventListener("error", miss);
-    $$("source", video).forEach((s) => s.addEventListener("error", miss));
+    // A <source> with only data-src fires a harmless "error" before it is given a src; only a real failed load counts
+    $$("source", video).forEach((s) => s.addEventListener("error", () => { if (s.getAttribute("src")) miss(); }));
 
     const sync = () => {
       if (video._vis && !document.hidden) { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
